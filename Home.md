@@ -7,7 +7,7 @@ To install the **Step Functions** library using Gradle, add the following depend
 
 ```kotlin
 dependencies {
-  implementation("com.koralix:step-functions:1.0.0")
+  implementation("com.koralix:step-functions:1.1.1")
 }
 ```
 Make sure to also add the GitHub packages repository to your build file:
@@ -35,7 +35,7 @@ To install the **Step Functions** library using Maven, add the following depende
 <dependency>
   <groupId>com.koralix</groupId>
   <artifactId>step-functions</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.1</version>
 </dependency>
 ```
 Make sure to also add the GitHub packages repository to your `pom.xml` file:
