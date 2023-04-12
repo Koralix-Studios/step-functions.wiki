@@ -60,7 +60,7 @@ Here's an example of creating a step function that branches to multiple steps in
 AsyncStepFunction<String, Integer> asyncStepFunction = StepFunctionBuilder.step(String::length)
         .transition(
                 step -> true,
-                StepFunctionBuilder.<Integer, Integer>step(
+                StepFunctionBuilder.step(
                         input -> {
                             System.out.println("Input: " + input);
                             return input + 1;
@@ -68,7 +68,7 @@ AsyncStepFunction<String, Integer> asyncStepFunction = StepFunctionBuilder.step(
                 )
         ).transition(
                 step -> true,
-                StepFunctionBuilder.<Integer, Integer>step(
+                StepFunctionBuilder.step(
                         input -> input - 1
                 )
         ).async(() -> Executors.newFixedThreadPool(8));
