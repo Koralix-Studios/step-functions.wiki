@@ -104,8 +104,8 @@ AsyncStepFunction<String, Integer> asyncStepFunction = StepFunctionBuilder.step(
                 )
         ).async(() -> Executors.newFixedThreadPool(8));
 
-asyncStepFunction.apply("Hello World"); // returns 24
-asyncStepFunction.apply("Hello"); // returns 12
+asyncStepFunction.apply("Hello World").join; // returns 24
+asyncStepFunction.apply("Hello").join();     // returns 12
 ```
 In this example, we create an `AsyncStepFunction` that takes a `String` as input and returns an `Integer` as output. The function first applies the `String::length` step to compute the length of the input string. It then transitions to two parallel branches that both apply a step that adds 1 to the length of the input string. These two branches then merge into a final step that aggregates the results from both branches by summing them. The first call to `apply` returns 24 because “Hello World” has a length of 11 and both branches add 1 to this length before summing the results (11 + 1 + 11 + 1 = 24), while the second call returns 12 because “Hello” has a length of 5 (5 + 1 + 5 + 1 = 12).
 
