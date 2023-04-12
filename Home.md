@@ -7,7 +7,7 @@ To install the **Step Functions** library using Gradle, add the following depend
 
 ```kotlin
 dependencies {
-  implementation("com.koralix:step-functions:1.1.1")
+  implementation("com.koralix.stepfn:step-functions:1.1.1")
 }
 ```
 Make sure to also add the GitHub packages repository to your build file:
@@ -33,7 +33,7 @@ To install the **Step Functions** library using Maven, add the following depende
 
 ```xml
 <dependency>
-  <groupId>com.koralix</groupId>
+  <groupId>com.koralix.stepfn</groupId>
   <artifactId>step-functions</artifactId>
   <version>1.1.1</version>
 </dependency>
@@ -66,10 +66,10 @@ Here’s a basic usage example that demonstrates how to create a synchronous ste
 
 ```java
 SyncStepFunction<String, Boolean> syncStepFunction = StepFunctionBuilder.step(String::length)
-            .transition(
-                    step -> true,
-                    StepFunctionBuilder.step(input -> input > 5)
-            ).sync();
+        .transition(
+                step -> true,
+                StepFunctionBuilder.step(input -> input > 5)
+        ).sync();
 
 syncStepFunction.apply("Hello World"); // returns true
 syncStepFunction.apply("Hello"); // returns false
