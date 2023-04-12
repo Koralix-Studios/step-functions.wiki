@@ -1,4 +1,4 @@
-# Creating Step Functions
+<h1>Creating Step Functions</h1>
 Step Functions are a powerful tool for orchestrating complex workflows. With the library Step Function, you can create step functions in two ways: using the `StepFunctionBuilder` or using the constructor of the `StepFunction` (`SyncStepFunction` or `AsyncStepFunction`) with the first step and dynamically adding each transition to new steps. We recommend using the builder approach whenever possible. This page will guide you through the process of creating step functions using both methods. Let’s get started!
 
 ## Using `StepFunctionBuilder`
